@@ -1,7 +1,6 @@
 programa {
 
-
-  // Variáveis de controle de navegação
+    // Variáveis de controle de navegação
 		inteiro opcao_menu_principal = -1
 		inteiro opcao_crud = -1
 		inteiro opcao_pagamento = 0
@@ -24,8 +23,9 @@ programa {
 		real valor_desconto = 0.0
 		real valor_final = 0.0
 
-    funcao adicionar_produto() {
-      limpa()
+
+   funcao adicionar_produto()	{
+    limpa()
 					escreva("--- CATÁLOGO DE PRODUTOS ---\n")
 					escreva("1. Camisa Esportiva (Estoque: ", estoque_prod1, ") - R$ ", preco_prod1, "\n")
 					escreva("2. Boné Casual      (Estoque: ", estoque_prod2, ") - R$ ", preco_prod2, "\n")
@@ -72,12 +72,10 @@ programa {
 					
 					escreva("\nPressione ENTER para voltar ao menu...")
 					leia(tecla_pausa)
-    }
+   }
 
-
-    funcao ver_carrinho() {
-
-      limpa()
+   funcao ver_carrinho(){
+    limpa()
 					escreva("--- MEU CARRINHO DE COMPRAS ---\n")
 					se (qtd_carrinho_prod1 == 0 e qtd_carrinho_prod2 == 0 e qtd_carrinho_prod3 == 0)
 					{
@@ -99,11 +97,10 @@ programa {
 					escreva("\nPressione ENTER para voltar ao menu...")
 					leia(tecla_pausa)
 
-    }
+   }
 
-
-    funcao  alterar_quantidade(){
-      limpa()
+   funcao alterar_quantidade(){
+    limpa()
 					escreva("--- ALTERAR QUANTIDADE NO CARRINHO ---\n")
 					escreva("1. Camisa Esportiva (No carrinho: ", qtd_carrinho_prod1, ")\n")
 					escreva("2. Boné Casual      (No carrinho: ", qtd_carrinho_prod2, ")\n")
@@ -162,8 +159,7 @@ programa {
 					
 					escreva("\nPressione ENTER para voltar ao menu...")
 					leia(tecla_pausa)
-    }
-
+   }
 
     funcao remover_item() {
       limpa()
@@ -196,11 +192,19 @@ programa {
 					escreva("\nPressione ENTER para voltar ao menu...")
 					leia(tecla_pausa)
     }
-
-	funcao inicio() {
+    funcao exibir_menu_principal(){
+        
+    }
+    funcao exibir_menu_pagamento(){
+      escreva("--- FORMA DE PAGAMENTO ---")
+			escreva("\n1. Pagamento via PIX (10% de desconto)")
+			escreva("\n2. Cartão de Crédito (Valor normal)")
+			escreva("\nEscolha a forma de pagamento: ")
+      leia(opcao_pagamento)
+    }
+  
+	 funcao inicio()	{
 		
-     
-    
 		// 1. LAÇO PRINCIPAL DO SISTEMA
 		enquanto (opcao_menu_principal != 0)
 		{
@@ -218,34 +222,33 @@ programa {
 			escreva("Escolha uma opção: ")
 			leia(opcao_menu_principal)
 
-			escolha (opcao_menu_principal)
-			{
+			escolha (opcao_menu_principal) {
 				// ====================================================
 				// C - CREATE (Adicionar Itens ao Carrinho)
 				// ====================================================
 				caso 1:
-					
+					 adicionar_produto()
 					pare
 
 				// ====================================================
 				// R - READ (Visualizar o Carrinho)
 				// ====================================================
 				caso 2:
-					
+					ver_carrinho()
 					pare
 
 				// ====================================================
 				// U - UPDATE (Atualizar Quantidade no Carrinho)
 				// ====================================================
 				caso 3:
-					
+					alterar_quantidade()
 					pare
 
 				// ====================================================
 				// D - DELETE (Remover Item do Carrinho)
 				// ====================================================
 				caso 4:
-					
+					remover_item() 
 					pare
 
 				caso 0:
@@ -271,11 +274,8 @@ programa {
 		limpa()
 		se (valor_total_bruto > 0)
 		{
-			escreva("--- FORMA DE PAGAMENTO ---")
-			escreva("\n1. Pagamento via PIX (10% de desconto)")
-			escreva("\n2. Cartão de Crédito (Valor normal)")
-			escreva("\nEscolha a forma de pagamento: ")
-			leia(opcao_pagamento)
+			exibir_menu_pagamento()
+		
 
 			escolha (opcao_pagamento)
 			{
