@@ -22,7 +22,7 @@ programa {
 		real valor_total_bruto = 0.0
 		real valor_desconto = 0.0
 		real valor_final = 0.0
-
+                                            portugol
 
    funcao adicionar_produto()	{
     limpa()
